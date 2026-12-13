@@ -24,9 +24,6 @@ optimizer = optim.Adam(model.parameters(), lr=1e-3)
 
 def evaluate():
     """Accuracy on the test set."""
-    # TODO 1: logits = model(...) für alle Testbilder auf einmal
-    # TODO 2: predicted = argmax über Achse 1
-    # TODO 3: return Anteil der richtigen Vorhersagen
     logits = model(Tensor(x_test))
     predicted = logits.data.argmax(axis=1)
     return (predicted == y_test).mean()
