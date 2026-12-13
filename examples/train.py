@@ -15,18 +15,17 @@ loader = DataLoader(x_train, y_train, batch_size=128)
 
 # --- model: 784 -> 128 -> 10 ---
 model = nn.Sequential(
-    nn.Linear(784, 128),
+    nn.Linear(784, 256),
     nn.ReLU(),
-    nn.Linear(128, 10)
+    nn.Linear(256, 128),
+    nn.ReLU(),
+    nn.Linear(128, 10),
 )
 optimizer = optim.Adam(model.parameters(), lr=1e-3)
 
 
 def evaluate():
     """Accuracy on the test set."""
-    # TODO 1: logits = model(...) für alle Testbilder auf einmal
-    # TODO 2: predicted = argmax über Achse 1
-    # TODO 3: return Anteil der richtigen Vorhersagen
     logits = model(Tensor(x_test))
     predicted = logits.data.argmax(axis=1)
     return (predicted == y_test).mean()
@@ -40,7 +39,7 @@ for epoch in range(1, 6):
     for xb, yb in loader:
         logits = model(Tensor(xb))
         loss = F.cross_entropy(logits, yb)
-        
+
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()

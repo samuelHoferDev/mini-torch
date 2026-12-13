@@ -39,3 +39,21 @@ pred = model(x)
 print("\nPredictions")
 for inp, out in zip(x.data, pred.data):
     print(f" {inp} -> {out[0]:.3f}")
+
+import matplotlib.pyplot as plt
+
+# evaluate the trained network on a 200 x 200 grid of points
+xs = np.linspace(-0.5, 1.5, 200)
+grid = np.array([[a, b] for b in xs for a in xs])
+values = model(Tensor(grid)).data.reshape(200, 200)
+
+plt.imshow(values, extent=(-0.5, 1.5, -0.5, 1.5), origin="lower",
+           cmap="RdBu_r", vmin=0, vmax=1)
+plt.colorbar(label="network output")
+plt.contour(xs, xs, values, levels=[0.5], colors="black", linestyles="dashed")
+plt.scatter([0, 1], [0, 1], c="navy", s=120, edgecolors="white", label="XOR = 0")
+plt.scatter([0, 1], [1, 0], c="darkred", s=120, edgecolors="white", label="XOR = 1")
+plt.legend(loc="upper right")
+plt.title("What mini-torch learned for XOR")
+plt.savefig("docs/images/xor.png", dpi=150, bbox_inches="tight")
+print("Saved docs/images/xor.png")
